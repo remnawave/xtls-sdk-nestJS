@@ -8,8 +8,7 @@ import {
     OPTIONS_TYPE,
 } from './xtls-sdk-nestjs.builder';
 import { ModuleRef } from '@nestjs/core';
-import { XtlsModuleOptions } from './interfaces';
-import { XtlsApi } from '@remnawave/xtls-sdk';
+import { XtlsApi, XtlsApiOptions } from '@remnawave/xtls-sdk';
 
 @Global()
 @Module({})
@@ -46,7 +45,7 @@ export class XtlsSdkNestjsModule extends ConfigurableModuleClass {
 
         const XtlsApiProvider: Provider = {
             provide: MODULE_NAME,
-            useFactory: (options: XtlsModuleOptions): XtlsApi => createXtlsSdkFactory(options),
+            useFactory: (options: XtlsApiOptions): XtlsApi => createXtlsSdkFactory(options),
             inject: [MODULE_OPTIONS_TOKEN],
         };
 
